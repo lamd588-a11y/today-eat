@@ -10,13 +10,12 @@
   <link rel="apple-touch-icon" href="icon.png">
   <style>
     * { box-sizing: border-box; }
-    /* 整體字體改細：預設 17px */
     :root { --fs: 17px; --bg: #FFF8E7; --card: #fff; --accent: #FF6B00; --accent2: #FFC107; --text: #222; --muted: #666; --border: #FFD9A0; }
     body.theme-blackgold { --bg: #111; --card: #1E1E1E; --accent: #D4AF37; --accent2: #FFD700; --text: #fff; --muted: #ccc; --border: #D4AF37; }
     body.theme-british { --bg: #0B2C4A; --card: #fff; --accent: #C8102E; --accent2: #012169; --text: #1A1A1A; --muted: #555; --border: #C8102E; }
     body.theme-pastoral { --bg: #EAF5E6; --card: #FFFDF5; --accent: #5A8F4A; --accent2: #FFB84D; --text: #2E3A2A; --muted: #5A6B55; --border: #A8D5A2; }
     body.theme-scifi { --bg: #050A1A; --card: #0F1E3A; --accent: #00E5FF; --accent2: #7C4DFF; --text: #E0F7FF; --muted: #9AB; --border: #00E5FF; }
-    body { margin: 0; font-family: -apple-system, "PingFang HK", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); font-size: var(--fs); padding-bottom: 110px; }
+    body { margin: 0; font-family: -apple-system, "PingFang HK", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); font-size: var(--fs); padding-bottom: 24px; }
     header { position: sticky; top: 0; z-index: 10; background: var(--accent); color: #fff; padding: calc(env(safe-area-inset-top) + 10px) 14px 12px; }
     header h1 { margin: 0; font-size: calc(var(--fs) + 7px); }
     button { font-size: var(--fs); border-radius: 14px; border: 0; padding: 12px 14px; cursor: pointer; font-weight: 800; }
@@ -37,25 +36,25 @@
     .visit-row:last-child { border-bottom: 0; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: flex-end; justify-content: center; z-index: 99; }
     .modal.open { display: flex; }
-    .sheet { background: #fff; color: #222; width: 100%; max-height: 88vh; overflow: auto; border-radius: 24px 24px 0 0; padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px); }
-    .toast { position: fixed; left: 16px; right: 16px; bottom: 100px; background: #222; color: #fff; padding: 12px; border-radius: 14px; text-align: center; display: none; z-index: 200; }
+    .sheet { background: #fff; color: #222; width: 100%; max-width: 100%; box-sizing: border-box; max-height: 88vh; overflow-x: hidden; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px); }
+    .sheet input { width: 100%; max-width: 100%; box-sizing: border-box; }
+    .toast { position: fixed; left: 16px; right: 16px; bottom: 30px; background: #222; color: #fff; padding: 12px; border-radius: 14px; text-align: center; display: none; z-index: 200; }
     .big-random { font-size: calc(var(--fs) + 12px); text-align: center; padding: 14px 0; font-weight: 900; line-height: 1.3; }
-    /* 最底兩個掣改細 */
-    .footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 2px solid var(--border); padding: 8px 12px calc(env(safe-area-inset-bottom) + 8px); display: flex; gap: 10px; }
-    .footer button { flex: 1; min-height: 56px; font-size: calc(var(--fs) + 1px); padding: 10px 8px; line-height: 1.2; }
     .avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
     .avatar-opt { font-size: 36px; padding: 12px 0; text-align: center; background: #FFF8E7; border: 2px solid var(--border); border-radius: 16px; cursor: pointer; }
     .rest-name { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-    /* 搜尋 + 刪除鍵 */
     .search-wrap { position: relative; margin: 0 14px; }
     .search-wrap input { padding-right: 48px; }
     .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; background: #eee; color: #666; font-size: 18px; display: none; align-items: center; justify-content: center; }
     .search-clear.show { display: flex; }
+    /* 裁剪框 */
+    .crop-box { width: 280px; height: 280px; margin: 12px auto; border-radius: 50%; overflow: hidden; position: relative; background: #222; border: 3px solid var(--border); touch-action: none; }
+    .crop-box img { position: absolute; left: 0; top: 0; max-width: none; will-change: transform; }
+    .crop-hint { text-align: center; color: #666; font-size: 14px; }
   </style>
 </head>
 <body class="theme-classic">
 
-  <!-- 標題欄：頭像 + 名 + 今日食咩？ -->
   <header>
     <div style="display:flex; gap:10px; align-items:center">
       <div class="avatar" id="avatarBox" onclick="openModal('avatarModal')">👤</div>
@@ -67,20 +66,17 @@
     </div>
   </header>
 
-  <!-- 隨機揀 -->
   <div class="card">
     <div class="big-random" id="randomResult">今日食咩好呢？<br>👇 撳下面個大掣</div>
     <button class="btn-primary" style="width:100%; font-size:calc(var(--fs) + 5px); min-height:60px" onclick="randomPick()">🎲 隨機揀一間食肆！</button>
     <div id="randomDetail" class="tag" style="margin-top:8px; text-align:center"></div>
   </div>
 
-  <!-- 最近幫襯 -->
   <div class="card">
     <h3 style="margin:0">最近幫襯</h3>
     <div id="globalVisits"></div>
   </div>
 
-  <!-- 搜尋 + 刪除鍵 -->
   <div class="search-wrap">
     <input id="searchInput" placeholder="🔍 搜尋食肆 / 食品 / 優惠…" oninput="onSearchInput()">
     <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
@@ -91,12 +87,6 @@
   </div>
 
   <div id="list" style="padding-bottom:20px"></div>
-
-  <!-- 最底：改細咗 -->
-  <div class="footer">
-    <button class="btn-ghost" onclick="openModal('settingsModal')">⚙️ 設定</button>
-    <button class="btn-primary" onclick="randomPick()">🎲 食咩？</button>
-  </div>
 
   <!-- 設定頁 -->
   <div class="modal" id="settingsModal">
@@ -154,6 +144,23 @@
     </div>
   </div>
 
+  <!-- 頭像裁剪：揀部位 + 拉大拉細 -->
+  <div class="modal" id="cropModal">
+    <div class="sheet">
+      <h2>裁剪頭像</h2>
+      <div class="crop-hint">👆 手指拖郁張相揀部位<br>下面拉桿拉大拉細</div>
+      <div class="crop-box" id="cropBox">
+        <img id="cropImg" src="">
+      </div>
+      <label>拉大拉細</label>
+      <input type="range" id="cropZoom" min="1" max="3" step="0.05" value="1" oninput="updateCrop()">
+      <div class="row">
+        <button class="btn-primary" onclick="confirmCrop()">✅ 用呢個部位</button>
+        <button class="btn-ghost" onclick="closeModal('cropModal')">取消</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 新增食肆 -->
   <div class="modal" id="restModal">
     <div class="sheet">
@@ -171,11 +178,11 @@
     </div>
   </div>
 
-  <!-- 幫襯日期：日曆 -->
+  <!-- 幫襯日期 -->
   <div class="modal" id="visitModal">
     <div class="sheet">
       <h2>幫襯日期</h2>
-      <input type="date" id="visitDate">
+      <input type="date" id="visitDate" style="width:100%; max-width:100%; box-sizing:border-box;">
       <div class="row">
         <button class="btn-primary" onclick="confirmVisit()">✅ 儲存</button>
         <button class="btn-ghost" onclick="closeModal('visitModal')">取消</button>
@@ -213,7 +220,6 @@
   let DB = { name:'', avatar:'', avatarEmoji:'', theme:'classic', fontSize:17, restaurants:[] };
   try { let s = localStorage.getItem('today_eat_db'); if (s) DB = JSON.parse(s); } catch(e) {}
   if (!DB.fontSize) DB.fontSize = 17;
-  // 舊版字體 22 太大，自動縮細
   if (DB.fontSize > 24) DB.fontSize = 17;
 
   function save() { localStorage.setItem('today_eat_db', JSON.stringify(DB)); render(); }
@@ -221,62 +227,101 @@
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-  // 搜尋：刪除鍵
-  function onSearchInput() {
-    let v = document.getElementById('searchInput').value;
-    document.getElementById('searchClear').classList.toggle('show', !!v);
-    render();
-  }
+  function onSearchInput() { let v = document.getElementById('searchInput').value; document.getElementById('searchClear').classList.toggle('show', !!v); render(); }
   function clearSearch() { document.getElementById('searchInput').value = ''; document.getElementById('searchClear').classList.remove('show'); render(); }
 
   function setFont(v) { DB.fontSize = +v; document.documentElement.style.setProperty('--fs', v + 'px'); localStorage.setItem('today_eat_db', JSON.stringify(DB)); }
   function setTheme(t) { DB.theme = t; document.body.className = 'theme-' + t; save(); toast('已轉風格'); }
 
   function setAvatarEmoji(e) { DB.avatarEmoji = e; DB.avatar = ''; save(); closeModal('avatarModal'); toast('已換頭像'); }
+
+  // ===== 頭像：揀相 -> 裁剪 -> 儲存 =====
+  let cropX = 0, cropY = 0, cropScale = 1, cropImgEl = null, cropBaseW = 280, cropBaseH = 280;
+  let dragStartX = 0, dragStartY = 0, dragOrigX = 0, dragOrigY = 0, dragging = false;
+
   function pickAvatar() { document.getElementById('avatarInput').click(); }
   document.getElementById('avatarInput').addEventListener('change', e => {
     let f = e.target.files[0]; if (!f) return;
     let r = new FileReader();
-    r.onload = () => { DB.avatar = r.result; DB.avatarEmoji = ''; save(); closeModal('avatarModal'); };
+    r.onload = () => { openCrop(r.result); };
     r.readAsDataURL(f);
+    e.target.value = '';
   });
-  document.getElementById('nameInput').addEventListener('change', e => { DB.name = e.target.value; save(); });
 
+  function openCrop(src) {
+    closeModal('avatarModal');
+    let img = document.getElementById('cropImg');
+    img.src = src;
+    img.onload = () => {
+      // 按短邊 fit 入 280 圓框，之後可以放大
+      let w = img.naturalWidth, h = img.naturalHeight;
+      let scale = Math.max(280 / w, 280 / h);
+      cropBaseW = w * scale; cropBaseH = h * scale;
+      cropScale = 1; cropX = (280 - cropBaseW) / 2; cropY = (280 - cropBaseH) / 2;
+      document.getElementById('cropZoom').value = 1;
+      updateCrop();
+      openModal('cropModal');
+    };
+  }
+
+  function updateCrop() {
+    cropScale = parseFloat(document.getElementById('cropZoom').value);
+    let img = document.getElementById('cropImg');
+    img.style.width = (cropBaseW * cropScale) + 'px';
+    img.style.height = (cropBaseH * cropScale) + 'px';
+    img.style.left = cropX + 'px';
+    img.style.top = cropY + 'px';
+  }
+
+  // 拖郁揀部位：滑鼠 + 手指都得
+  let cropBox = document.getElementById('cropBox');
+  cropBox.addEventListener('pointerdown', e => { dragging = true; dragStartX = e.clientX; dragStartY = e.clientY; dragOrigX = cropX; dragOrigY = cropY; cropBox.setPointerCapture(e.pointerId); });
+  cropBox.addEventListener('pointermove', e => { if (!dragging) return; cropX = dragOrigX + (e.clientX - dragStartX); cropY = dragOrigY + (e.clientY - dragStartY); updateCrop(); });
+  cropBox.addEventListener('pointerup', () => dragging = false);
+  cropBox.addEventListener('pointercancel', () => dragging = false);
+
+  function confirmCrop() {
+    let img = document.getElementById('cropImg');
+    let canvas = document.createElement('canvas');
+    canvas.width = 400; canvas.height = 400;
+    let ctx = canvas.getContext('2d');
+    // 計算圓框入面嗰部分對應原圖位置
+    let displayW = cropBaseW * cropScale, displayH = cropBaseH * cropScale;
+    let sx = (-cropX) / displayW * img.naturalWidth;
+    let sy = (-cropY) / displayH * img.naturalHeight;
+    let sw = 280 / displayW * img.naturalWidth;
+    let sh = 280 / displayH * img.naturalHeight;
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 400, 400);
+    DB.avatar = canvas.toDataURL('image/jpeg', 0.9);
+    DB.avatarEmoji = '';
+    save(); closeModal('cropModal'); toast('頭像已裁剪儲存');
+  }
+
+  document.getElementById('nameInput').addEventListener('change', e => { DB.name = e.target.value; save(); });
   function openAddRestaurant() { document.getElementById('fName').value=''; document.getElementById('fAddr').value=''; document.getElementById('fPhone').value=''; openModal('restModal'); }
   function saveRestaurant() {
     let n = document.getElementById('fName').value.trim(); if (!n) { toast('請輸入食肆名稱'); return; }
     DB.restaurants.push({ id: Date.now().toString(), name: n, addr: document.getElementById('fAddr').value.trim(), phone: document.getElementById('fPhone').value.trim(), foods: [], offers: [], visits: [] });
     save(); closeModal('restModal'); toast('已新增：' + n);
   }
-
   let pendingDelete = null;
   function confirmDelete(t, fn) { document.getElementById('confirmText').textContent = t; pendingDelete = fn; openModal('confirmModal'); }
   document.getElementById('confirmYes').onclick = () => { closeModal('confirmModal'); if (pendingDelete) pendingDelete(); pendingDelete = null; };
-
   function addFood(id) { let v = prompt('輸入喜愛食品'); if (v && v.trim()) { let r = DB.restaurants.find(x=>x.id===id); r.foods.push(v.trim()); save(); } }
   function addOffer(id) { let v = prompt('輸入優惠'); if (v && v.trim()) { let r = DB.restaurants.find(x=>x.id===id); r.offers.push(v.trim()); save(); } }
-
   let currentVisitId = null;
   function addVisit(id) { currentVisitId = id; document.getElementById('visitDate').value = new Date().toISOString().slice(0,10); openModal('visitModal'); }
-  function confirmVisit() {
-    let d = document.getElementById('visitDate').value; if (!d) { toast('請揀日期'); return; }
-    let r = DB.restaurants.find(x=>x.id===currentVisitId); r.visits.push(d); r.visits.sort((a,b)=> b.localeCompare(a)); r.visits = r.visits.slice(0,5); save(); closeModal('visitModal');
-  }
-
+  function confirmVisit() { let d = document.getElementById('visitDate').value; if (!d) { toast('請揀日期'); return; } let r = DB.restaurants.find(x=>x.id===currentVisitId); r.visits.push(d); r.visits.sort((a,b)=> b.localeCompare(a)); r.visits = r.visits.slice(0,5); save(); closeModal('visitModal'); }
   let currentEditId = null;
   function editRestaurantName(id) { currentEditId = id; let r = DB.restaurants.find(x=>x.id===id); document.getElementById('editNameInput').value = r.name; openModal('editNameModal'); }
   function confirmEditName() { let v = document.getElementById('editNameInput').value.trim(); if (!v) { toast('請輸入食肆名稱'); return; } let r = DB.restaurants.find(x=>x.id===currentEditId); r.name = v; save(); closeModal('editNameModal'); }
-
   function delRestaurant(id) { let r = DB.restaurants.find(x=>x.id===id); confirmDelete('確定刪除食肆「' + r.name + '」？', () => { DB.restaurants = DB.restaurants.filter(x=>x.id!==id); save(); }); }
   function delFood(rid,i) { let r = DB.restaurants.find(x=>x.id===rid); confirmDelete('確定刪除食品「' + r.foods[i] + '」？', ()=>{ r.foods.splice(i,1); save(); }); }
   function delOffer(rid,i) { let r = DB.restaurants.find(x=>x.id===rid); confirmDelete('確定刪除優惠「' + r.offers[i] + '」？', ()=>{ r.offers.splice(i,1); save(); }); }
   function delVisit(rid,i) { let r = DB.restaurants.find(x=>x.id===rid); confirmDelete('確定刪除幫襯日期「' + r.visits[i] + '」？', ()=>{ r.visits.splice(i,1); save(); }); }
-
   function randomPick() { if (!DB.restaurants.length) { toast('未有食肆，快啲新增一間啦'); return; } let r = DB.restaurants[Math.floor(Math.random()*DB.restaurants.length)]; document.getElementById('randomResult').innerHTML = '今日食：<br>' + r.name + ' 🎉'; document.getElementById('randomDetail').innerHTML = (r.addr ? ('📍 ' + r.addr + '<br>') : '') + (r.foods.length ? ('❤️ 推介：' + r.foods.slice(0,3).join('、') + '<br>') : '') + (r.offers.length ? ('🎁 優惠：' + r.offers.join('、')) : ''); toast('今日就去 ' + r.name + ' 啦！'); }
-
   function exportJSON() { let blob = new Blob([JSON.stringify(DB,null,2)], {type:'application/json'}); let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '今日食咩_backup_' + new Date().toISOString().slice(0,10) + '.json'; a.click(); URL.revokeObjectURL(a.href); toast('已匯出'); }
   document.getElementById('importFile').addEventListener('change', e => { let f = e.target.files[0]; if (!f) return; let r = new FileReader(); r.onload = () => { try { let d = JSON.parse(r.result); if (!d || !Array.isArray(d.restaurants)) throw new Error('格式唔啱'); if (!confirm('匯入會覆蓋而家全部資料，確定嗎？共 ' + d.restaurants.length + ' 間食肆。')) return; d.restaurants.forEach(rr=>{ if (rr.visits) { rr.visits.sort((a,b)=> b.localeCompare(a)); rr.visits = rr.visits.slice(0,5); } }); DB = d; if (!DB.fontSize || DB.fontSize > 24) DB.fontSize = 17; save(); applySettings(); toast('匯入成功！'); } catch(err) { alert('匯入失敗：呢個唔係「今日食咩？」嘅 JSON 檔案。'); } }; r.readAsText(f); e.target.value=''; });
-
   function applySettings() {
     document.body.className = 'theme-' + (DB.theme || 'classic');
     document.documentElement.style.setProperty('--fs', (DB.fontSize || 17) + 'px');
@@ -287,7 +332,6 @@
     if (DB.avatar) av.innerHTML = '<img src="' + DB.avatar + '" style="width:100%; height:100%; object-fit:cover">';
     else av.textContent = DB.avatarEmoji || '👤';
   }
-
   function render() {
     applySettings();
     let all = [];
@@ -296,7 +340,6 @@
     let gv = document.getElementById('globalVisits');
     if (!all.length) gv.innerHTML = '<div class="tag" style="margin-top:8px">未有幫襯記錄</div>';
     else gv.innerHTML = all.map((x,idx)=> '<div class="visit-row"><b>' + (idx+1) + '. ' + x.date + '</b><span>' + x.name + '</span></div>').join('');
-
     let q = (document.getElementById('searchInput').value || '').toLowerCase();
     let list = document.getElementById('list');
     if (!DB.restaurants.length) { list.innerHTML = '<div class="card" style="text-align:center">未有食肆<br>撳「＋ 新增食肆」開始啦！</div>'; return; }
