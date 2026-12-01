@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="今日食咩？">
   <meta name="theme-color" content="#FF6B00">
   <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="icon.png">
   <style>
     * { box-sizing: border-box; }
     :root { --fs: 17px; --bg: #FFF8E7; --card: #fff; --accent: #FF6B00; --accent2: #FFC107; --text: #222; --muted: #666; --border: #FFD9A0; }
@@ -26,16 +27,17 @@
     .card { background: var(--card); border: 2px solid var(--border); border-radius: 18px; margin: 10px 14px; padding: 14px; }
     .avatar { border-radius: 50%; object-fit: cover; border: 3px solid #fff; background: #eee; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; width: 48px; height: 48px; font-size: 26px; cursor: pointer; }
     input { width: 100%; font-size: var(--fs); padding: 12px; border-radius: 12px; border: 2px solid var(--border); margin: 8px 0; }
+    /* 日期格：鎖死闊度，右邊一定拍齊 */
     input[type="date"] {
-  min-height: 50px;
-  width: 100% !important;
-  max-width: calc(100vw - 32px) !important;
-  min-width: 0 !important;
-  display: block;
-  -webkit-appearance: none;
-  appearance: none;
-  box-sizing: border-box;
-}
+      min-height: 50px;
+      width: 100% !important;
+      max-width: calc(100vw - 32px) !important;
+      min-width: 0 !important;
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+      box-sizing: border-box;
+    }
     label { font-weight: 800; display: block; margin-top: 10px; }
     .chip { display: inline-block; background: var(--accent2); color: #222; border-radius: 999px; padding: 7px 12px; margin: 5px 5px 0 0; font-weight: 800; font-size: calc(var(--fs) - 1px); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -45,15 +47,7 @@
     .visit-row:last-child { border-bottom: 0; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: flex-end; justify-content: center; z-index: 99; }
     .modal.open { display: flex; }
-    .sheet {
-  background: #fff; color: #222;
-  width: 100%; max-width: 100vw;
-  box-sizing: border-box;
-  max-height: 88vh;
-  overflow-x: hidden; overflow-y: auto;
-  border-radius: 24px 24px 0 0;
-  padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px);
-}
+    .sheet { background: #fff; color: #222; width: 100%; max-width: 100vw; box-sizing: border-box; max-height: 88vh; overflow-x: hidden; overflow-y: auto; border-radius: 24px 24px 0 0; padding: 18px 16px calc(env(safe-area-inset-bottom) + 18px); }
     .sheet input { width: 100%; max-width: 100%; box-sizing: border-box; }
     .toast { position: fixed; left: 16px; right: 16px; bottom: 30px; background: #222; color: #fff; padding: 12px; border-radius: 14px; text-align: center; display: none; z-index: 200; }
     .big-random { font-size: calc(var(--fs) + 12px); text-align: center; padding: 14px 0; font-weight: 900; line-height: 1.3; }
@@ -64,7 +58,6 @@
     .search-wrap input { padding-right: 48px; }
     .search-clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; min-height: 0; padding: 0; border-radius: 50%; background: #eee; color: #666; font-size: 18px; display: none; align-items: center; justify-content: center; }
     .search-clear.show { display: flex; }
-    /* 裁剪框 */
     .crop-box { width: 280px; height: 280px; margin: 12px auto; border-radius: 50%; overflow: hidden; position: relative; background: #222; border: 3px solid var(--border); touch-action: none; }
     .crop-box img { position: absolute; left: 0; top: 0; max-width: none; will-change: transform; }
     .crop-hint { text-align: center; color: #666; font-size: 14px; }
@@ -161,7 +154,7 @@
     </div>
   </div>
 
-  <!-- 頭像裁剪：揀部位 + 拉大拉細 -->
+  <!-- 頭像裁剪 -->
   <div class="modal" id="cropModal">
     <div class="sheet">
       <h2>裁剪頭像</h2>
@@ -199,7 +192,7 @@
   <div class="modal" id="visitModal">
     <div class="sheet">
       <h2>幫襯日期</h2>
-      <input type="date" id="visitDate" style="width:100%; max-width:100%; box-sizing:border-box;">
+      <input type="date" id="visitDate">
       <div class="row">
         <button class="btn-primary" onclick="confirmVisit()">✅ 儲存</button>
         <button class="btn-ghost" onclick="closeModal('visitModal')">取消</button>
@@ -252,8 +245,7 @@
 
   function setAvatarEmoji(e) { DB.avatarEmoji = e; DB.avatar = ''; save(); closeModal('avatarModal'); toast('已換頭像'); }
 
-  // ===== 頭像：揀相 -> 裁剪 -> 儲存 =====
-  let cropX = 0, cropY = 0, cropScale = 1, cropImgEl = null, cropBaseW = 280, cropBaseH = 280;
+  let cropX = 0, cropY = 0, cropScale = 1, cropBaseW = 280, cropBaseH = 280;
   let dragStartX = 0, dragStartY = 0, dragOrigX = 0, dragOrigY = 0, dragging = false;
 
   function pickAvatar() { document.getElementById('avatarInput').click(); }
@@ -270,7 +262,6 @@
     let img = document.getElementById('cropImg');
     img.src = src;
     img.onload = () => {
-      // 按短邊 fit 入 280 圓框，之後可以放大
       let w = img.naturalWidth, h = img.naturalHeight;
       let scale = Math.max(280 / w, 280 / h);
       cropBaseW = w * scale; cropBaseH = h * scale;
@@ -290,7 +281,6 @@
     img.style.top = cropY + 'px';
   }
 
-  // 拖郁揀部位：滑鼠 + 手指都得
   let cropBox = document.getElementById('cropBox');
   cropBox.addEventListener('pointerdown', e => { dragging = true; dragStartX = e.clientX; dragStartY = e.clientY; dragOrigX = cropX; dragOrigY = cropY; cropBox.setPointerCapture(e.pointerId); });
   cropBox.addEventListener('pointermove', e => { if (!dragging) return; cropX = dragOrigX + (e.clientX - dragStartX); cropY = dragOrigY + (e.clientY - dragStartY); updateCrop(); });
@@ -302,7 +292,6 @@
     let canvas = document.createElement('canvas');
     canvas.width = 400; canvas.height = 400;
     let ctx = canvas.getContext('2d');
-    // 計算圓框入面嗰部分對應原圖位置
     let displayW = cropBaseW * cropScale, displayH = cropBaseH * cropScale;
     let sx = (-cropX) / displayW * img.naturalWidth;
     let sy = (-cropY) / displayH * img.naturalHeight;
