@@ -4,167 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>今日食咩？</title>
-
-  <!-- PWA / iPhone 加入主畫面 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="今日食咩？">
   <meta name="theme-color" content="#FF6B00">
   <link rel="apple-touch-icon" href="icon.png">
-
   <style>
-    /* ============ 基本設定 ============ */
     * { box-sizing: border-box; }
-
-    :root {
-      --fs: 22px;
-      --bg: #FFF8E7;
-      --card: #fff;
-      --accent: #FF6B00;
-      --accent2: #FFC107;
-      --text: #222;
-      --muted: #666;
-      --border: #FFD9A0;
-    }
-
-    /* ============ 風格：黑金 ============ */
-    body.theme-blackgold {
-      --bg: #111; --card: #1E1E1E; --accent: #D4AF37;
-      --accent2: #FFD700; --text: #fff; --muted: #ccc; --border: #D4AF37;
-    }
-
-    /* ============ 風格：英倫 ============ */
-    body.theme-british {
-      --bg: #0B2C4A; --card: #fff; --accent: #C8102E;
-      --accent2: #012169; --text: #1A1A1A; --muted: #555; --border: #C8102E;
-    }
-
-    /* ============ 風格：田園 ============ */
-    body.theme-pastoral {
-      --bg: #EAF5E6; --card: #FFFDF5; --accent: #5A8F4A;
-      --accent2: #FFB84D; --text: #2E3A2A; --muted: #5A6B55; --border: #A8D5A2;
-    }
-
-    /* ============ 風格：科幻 ============ */
-    body.theme-scifi {
-      --bg: #050A1A; --card: #0F1E3A; --accent: #00E5FF;
-      --accent2: #7C4DFF; --text: #E0F7FF; --muted: #9AB; --border: #00E5FF;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, "PingFang HK", "Microsoft JhengHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: var(--fs);
-      padding-bottom: 130px;
-    }
-
-    header {
-      position: sticky; top: 0; z-index: 10;
-      background: var(--accent); color: #fff;
-      padding: calc(env(safe-area-inset-top) + 14px) 16px 14px;
-      text-align: center;
-    }
-    header h1 { margin: 0; font-size: calc(var(--fs) + 10px); }
-    header p { margin: 6px 0 0; }
-
-    /* ============ 按鈕 ============ */
-    button {
-      font-size: var(--fs); border-radius: 16px; border: 0;
-      padding: 16px 18px; cursor: pointer; font-weight: 800;
-    }
+    :root { --fs: 22px; --bg: #FFF8E7; --card: #fff; --accent: #FF6B00; --accent2: #FFC107; --text: #222; --muted: #666; --border: #FFD9A0; }
+    body.theme-blackgold { --bg: #111; --card: #1E1E1E; --accent: #D4AF37; --accent2: #FFD700; --text: #fff; --muted: #ccc; --border: #D4AF37; }
+    body.theme-british { --bg: #0B2C4A; --card: #fff; --accent: #C8102E; --accent2: #012169; --text: #1A1A1A; --muted: #555; --border: #C8102E; }
+    body.theme-pastoral { --bg: #EAF5E6; --card: #FFFDF5; --accent: #5A8F4A; --accent2: #FFB84D; --text: #2E3A2A; --muted: #5A6B55; --border: #A8D5A2; }
+    body.theme-scifi { --bg: #050A1A; --card: #0F1E3A; --accent: #00E5FF; --accent2: #7C4DFF; --text: #E0F7FF; --muted: #9AB; --border: #00E5FF; }
+    body { margin: 0; font-family: -apple-system, "PingFang HK", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); font-size: var(--fs); padding-bottom: 140px; }
+    header { position: sticky; top: 0; z-index: 10; background: var(--accent); color: #fff; padding: calc(env(safe-area-inset-top) + 12px) 16px 12px; }
+    header h1 { margin: 0; font-size: calc(var(--fs) + 10px); text-align: center; }
+    button { font-size: var(--fs); border-radius: 16px; border: 0; padding: 16px 18px; cursor: pointer; font-weight: 800; }
     .btn-primary { background: var(--accent); color: #fff; flex: 1; min-height: 64px; }
     .btn-ghost { background: var(--card); color: var(--text); border: 2px solid var(--border); flex: 1; min-height: 64px; }
     .btn-small { padding: 12px 14px; font-size: calc(var(--fs) - 1px); min-height: 52px; }
     .btn-danger { background: #D32F2F; color: #fff; }
-
-    .card {
-      background: var(--card); border: 2px solid var(--border);
-      border-radius: 22px; margin: 12px 16px; padding: 18px;
-    }
-
-    .avatar {
-      border-radius: 50%;
-      object-fit: cover; border: 4px solid var(--accent);
-      background: #eee; display: flex; align-items: center;
-      justify-content: center; overflow: hidden; flex-shrink: 0;
-    }
-
-    input {
-      width: 100%; font-size: var(--fs); padding: 16px;
-      border-radius: 14px; border: 2px solid var(--border); margin: 8px 0;
-    }
-
+    .card { background: var(--card); border: 2px solid var(--border); border-radius: 22px; margin: 12px 16px; padding: 18px; }
+    .avatar { border-radius: 50%; object-fit: cover; border: 4px solid var(--accent); background: #eee; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; width: 96px; height: 96px; font-size: 48px; cursor: pointer; }
+    input { width: 100%; font-size: var(--fs); padding: 16px; border-radius: 14px; border: 2px solid var(--border); margin: 8px 0; }
+    input[type="date"] { min-height: 60px; }
     label { font-weight: 800; display: block; margin-top: 10px; }
-
-    .chip {
-      display: inline-block; background: var(--accent2); color: #222;
-      border-radius: 999px; padding: 10px 16px; margin: 6px 6px 0 0;
-      font-weight: 800; font-size: calc(var(--fs) - 1px);
-    }
-
+    .chip { display: inline-block; background: var(--accent2); color: #222; border-radius: 999px; padding: 10px 16px; margin: 6px 6px 0 0; font-weight: 800; font-size: calc(var(--fs) - 1px); }
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .row button { flex: 1; }
     .tag { font-size: calc(var(--fs) - 2px); color: var(--muted); }
-
-    /* ============ 全部幫襯記錄：每行 ============ */
-    .visit-row {
-      display: flex; justify-content: space-between; gap: 10px;
-      padding: 12px 4px; border-bottom: 1px dashed var(--border);
-      align-items: center;
-    }
+    .visit-row { display: flex; justify-content: space-between; gap: 10px; padding: 12px 4px; border-bottom: 1px dashed var(--border); align-items: center; }
     .visit-row:last-child { border-bottom: 0; }
-
-    /* ============ 彈窗 ============ */
-    .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,.6);
-      display: none; align-items: flex-end; justify-content: center; z-index: 99;
-    }
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: none; align-items: flex-end; justify-content: center; z-index: 99; }
     .modal.open { display: flex; }
-    .sheet {
-      background: #fff; color: #222; width: 100%; max-height: 88vh;
-      overflow: auto; border-radius: 24px 24px 0 0;
-      padding: 20px 18px calc(env(safe-area-inset-bottom) + 20px);
-    }
-
-    .toast {
-      position: fixed; left: 16px; right: 16px; bottom: 100px;
-      background: #222; color: #fff; padding: 16px;
-      border-radius: 16px; text-align: center; display: none; z-index: 200;
-    }
-
-    .big-random {
-      font-size: calc(var(--fs) + 18px); text-align: center;
-      padding: 18px 0; font-weight: 900; line-height: 1.3;
-    }
-
-    .footer {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--card); border-top: 2px solid var(--border);
-      padding: 10px 14px calc(env(safe-area-inset-bottom) + 10px);
-      display: flex; gap: 10px;
-    }
-    .footer button { flex: 1; }
+    .sheet { background: #fff; color: #222; width: 100%; max-height: 88vh; overflow: auto; border-radius: 24px 24px 0 0; padding: 20px 18px calc(env(safe-area-inset-bottom) + 20px); }
+    .toast { position: fixed; left: 16px; right: 16px; bottom: 110px; background: #222; color: #fff; padding: 16px; border-radius: 16px; text-align: center; display: none; z-index: 200; }
+    .big-random { font-size: calc(var(--fs) + 18px); text-align: center; padding: 18px 0; font-weight: 900; line-height: 1.3; }
+    .footer { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 2px solid var(--border); padding: 10px 12px calc(env(safe-area-inset-bottom) + 10px); display: flex; gap: 10px; }
+    .footer button { flex: 1; min-height: 84px; font-size: calc(var(--fs) + 8px); padding: 18px 10px; line-height: 1.2; }
+    .avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+    .avatar-opt { font-size: 42px; padding: 16px 0; text-align: center; background: #FFF8E7; border: 2px solid var(--border); border-radius: 18px; cursor: pointer; }
+    .rest-name { cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
   </style>
 </head>
-
 <body class="theme-classic">
 
-  <!-- 頂部 -->
   <header>
     <h1>🍜 今日食咩？</h1>
-    <p>唔知食咩？撳掣，交畀佢揀！</p>
   </header>
 
-  <!-- 頭像 + 名（主頁只顯示，唔再喺度改） -->
-  <div class="card">
+  <!-- 主頁：頭像 + 名稱放最頂 -->
+  <div class="card" style="margin-top:12px">
     <div style="display:flex; gap:14px; align-items:center">
-      <div class="avatar" id="avatarBox">👤</div>
+      <div class="avatar" id="avatarBox" onclick="openModal('avatarModal')">👤</div>
       <div style="flex:1">
-        <b id="userName">你好！</b>
-        <div class="tag">想改頭像 / 大細 / 字體 / 風格，請去「設定」</div>
+        <b id="userName" style="font-size:calc(var(--fs) + 4px)">你好！</b>
       </div>
-      <button class="btn-ghost btn-small" style="flex:none" onclick="openModal('settingsModal')">⚙️ 設定</button>
+      <button class="btn-ghost btn-small" style="flex:none" onclick="openModal('settingsModal')">⚙️</button>
     </div>
   </div>
 
@@ -175,58 +70,44 @@
     <div id="randomDetail" class="tag" style="margin-top:10px; text-align:center"></div>
   </div>
 
-  <!-- 【新功能】所有食肆合共最近 10 次幫襯 -->
+  <!-- 最近幫襯 -->
   <div class="card">
-    <h3 style="margin:0">📅 最近幫襯（所有食肆合共最近 10 次）</h3>
-    <div class="tag">所有食肆加埋，按日期由新到舊排</div>
+    <h3 style="margin:0">最近幫襯</h3>
     <div id="globalVisits"></div>
   </div>
 
-  <!-- 搜尋 -->
   <div style="margin:0 16px">
     <input id="searchInput" placeholder="🔍 搜尋食肆 / 食品 / 優惠…" oninput="render()">
   </div>
 
-  <!-- 新增食肆 -->
   <div style="display:flex; gap:10px; padding:14px 16px">
     <button class="btn-primary" onclick="openAddRestaurant()">＋ 新增食肆</button>
   </div>
 
-  <!-- 食肆列表 -->
   <div id="list" style="padding-bottom:20px"></div>
 
-  <!-- 底部：只留設定 + 隨機，唔再重複匯出匯入 -->
+  <!-- 最底：大掣，用盡格仔 -->
   <div class="footer">
-    <button class="btn-ghost" onclick="openModal('settingsModal')">⚙️ 設定</button>
-    <button class="btn-primary" onclick="randomPick()">🎲 食咩？</button>
+    <button class="btn-ghost" onclick="openModal('settingsModal')">⚙️<br>設定</button>
+    <button class="btn-primary" onclick="randomPick()">🎲<br>食咩？</button>
   </div>
 
-  <!-- ============ 設定頁（頭像、頭像大小、字體、風格、匯出匯入） ============ -->
+  <!-- 設定頁 -->
   <div class="modal" id="settingsModal">
     <div class="sheet">
       <h2>⚙️ 設定</h2>
 
-      <label>👤 你個名</label>
-      <input id="nameInput" placeholder="輸入你個名，例如：婆婆">
+      <label>你個名</label>
+      <input id="nameInput" placeholder="輸入你個名">
 
-      <label>📷 頭像</label>
-      <button class="btn-ghost" style="width:100%" onclick="pickAvatar()">📷 選擇頭像相片</button>
+      <label>頭像</label>
+      <button class="btn-ghost" style="width:100%" onclick="closeModal('settingsModal'); openModal('avatarModal')">選擇頭像</button>
       <input type="file" id="avatarInput" accept="image/*" hidden>
 
-      <label>🖼️ 頭像大小</label>
-      <div class="row">
-        <button class="btn-ghost btn-small" onclick="setAvatarSize(64)">細 64</button>
-        <button class="btn-ghost btn-small" onclick="setAvatarSize(96)">中 96</button>
-        <button class="btn-ghost btn-small" onclick="setAvatarSize(128)">大 128</button>
-        <button class="btn-ghost btn-small" onclick="setAvatarSize(160)">特大 160</button>
-      </div>
-      <div class="tag">而家大小：<span id="avatarSizeVal">96</span> px</div>
-
-      <label>🔤 字體大小（老人家模式）</label>
+      <label>字體大小</label>
       <input type="range" id="fontRange" min="18" max="32" value="22" oninput="setFont(this.value)">
-      <div>而家：<span id="fontVal">22</span>px</div>
 
-      <label>🎨 風格</label>
+      <label>風格</label>
       <div class="row">
         <button class="btn-ghost" onclick="setTheme('classic')">☀️ 經典</button>
         <button class="btn-ghost" onclick="setTheme('blackgold')">🖤 黑金</button>
@@ -235,13 +116,12 @@
         <button class="btn-ghost" onclick="setTheme('scifi')">🚀 科幻</button>
       </div>
 
-      <label>💾 備份（只喺呢度有，唔會重複）</label>
+      <label>備份</label>
       <div class="row">
-        <button class="btn-primary" onclick="exportJSON()">⬇️ 匯出 JSON</button>
-        <button class="btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ 匯入 JSON</button>
+        <button class="btn-primary" style="font-size:36px; min-height:70px" onclick="exportJSON()">⬇️</button>
+        <button class="btn-ghost" style="font-size:36px; min-height:70px" onclick="document.getElementById('importFile').click()">⬆️</button>
       </div>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
-      <div class="tag">匯入 / 匯出係必須功能：匯出會下載 .json 備份，匯入會成個數據庫還原返。</div>
 
       <div class="row" style="margin-top:20px">
         <button class="btn-primary" onclick="closeModal('settingsModal')">✅ 完成</button>
@@ -249,7 +129,32 @@
     </div>
   </div>
 
-  <!-- 新增食肆彈窗 -->
+  <!-- 頭像選擇：同「我的菜單」一樣方法 -->
+  <div class="modal" id="avatarModal">
+    <div class="sheet">
+      <h2>選擇頭像</h2>
+      <div class="avatar-grid">
+        <div class="avatar-opt" onclick="setAvatarEmoji('👵')">👵</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('👴')">👴</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('👩')">👩</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('👨')">👨</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('👧')">👧</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('👦')">👦</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('🐱')">🐱</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('🐶')">🐶</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('🍜')">🍜</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('🥟')">🥟</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('🍔')">🍔</div>
+        <div class="avatar-opt" onclick="setAvatarEmoji('🍕')">🍕</div>
+      </div>
+      <button class="btn-ghost" style="width:100%; margin-top:14px" onclick="pickAvatar()">📷 影相 / 揀相</button>
+      <div class="row" style="margin-top:16px">
+        <button class="btn-primary" onclick="closeModal('avatarModal')">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增食肆 -->
   <div class="modal" id="restModal">
     <div class="sheet">
       <h2>＋ 新增食肆</h2>
@@ -266,7 +171,31 @@
     </div>
   </div>
 
-  <!-- 刪除確認彈窗 -->
+  <!-- 幫襯日期：日曆揀 -->
+  <div class="modal" id="visitModal">
+    <div class="sheet">
+      <h2>幫襯日期</h2>
+      <input type="date" id="visitDate">
+      <div class="row">
+        <button class="btn-primary" onclick="confirmVisit()">✅ 儲存</button>
+        <button class="btn-ghost" onclick="closeModal('visitModal')">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 改食肆名 -->
+  <div class="modal" id="editNameModal">
+    <div class="sheet">
+      <h2>食肆名稱</h2>
+      <input id="editNameInput" placeholder="輸入食肆名稱">
+      <div class="row">
+        <button class="btn-primary" onclick="confirmEditName()">✅ 儲存</button>
+        <button class="btn-ghost" onclick="closeModal('editNameModal')">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 刪除確認 -->
   <div class="modal" id="confirmModal">
     <div class="sheet">
       <h2>⚠️ 確認刪除？</h2>
@@ -281,276 +210,107 @@
   <div class="toast" id="toast"></div>
 
 <script>
-  // ============ 資料庫 ============
-  let DB = { name:'', avatar:'', avatarSize:96, theme:'classic', fontSize:22, restaurants:[] };
-  try {
-    let s = localStorage.getItem('today_eat_db');
-    if (s) DB = JSON.parse(s);
-  } catch(e) {}
-  if (!DB.avatarSize) DB.avatarSize = 96;
+  let DB = { name:'', avatar:'', avatarEmoji:'', theme:'classic', fontSize:22, restaurants:[] };
+  try { let s = localStorage.getItem('today_eat_db'); if (s) DB = JSON.parse(s); } catch(e) {}
+  if (!DB.fontSize) DB.fontSize = 22;
 
-  function save() {
-    localStorage.setItem('today_eat_db', JSON.stringify(DB));
-    render();
-  }
-
-  function toast(m) {
-    let t = document.getElementById('toast');
-    t.textContent = m; t.style.display = 'block';
-    setTimeout(() => t.style.display = 'none', 2200);
-  }
-
-  // ============ 頭像大小 ============
-  function setAvatarSize(v) {
-    DB.avatarSize = v;
-    document.getElementById('avatarSizeVal').textContent = v;
-    save(); toast('頭像大小已改為 ' + v);
-  }
-
-  // ============ 字體 + 風格 ============
-  function setFont(v) {
-    DB.fontSize = +v;
-    document.documentElement.style.setProperty('--fs', v + 'px');
-    document.getElementById('fontVal').textContent = v;
-    localStorage.setItem('today_eat_db', JSON.stringify(DB));
-  }
-
-  function setTheme(t) {
-    DB.theme = t;
-    document.body.className = 'theme-' + t;
-    save(); toast('已轉風格');
-  }
-
-  // ============ 頭像 ============
-  function pickAvatar() {
-    document.getElementById('avatarInput').click();
-  }
-  document.getElementById('avatarInput').addEventListener('change', e => {
-    let f = e.target.files[0]; if (!f) return;
-    let r = new FileReader();
-    r.onload = () => { DB.avatar = r.result; save(); };
-    r.readAsDataURL(f);
-  });
-
-  document.getElementById('nameInput').addEventListener('change', e => {
-    DB.name = e.target.value; save();
-  });
-
-  // ============ 食肆：新增 ============
-  function openAddRestaurant() {
-    document.getElementById('fName').value = '';
-    document.getElementById('fAddr').value = '';
-    document.getElementById('fPhone').value = '';
-    openModal('restModal');
-  }
-
-  function saveRestaurant() {
-    let n = document.getElementById('fName').value.trim();
-    if (!n) { toast('請輸入食肆名稱'); return; }
-    DB.restaurants.push({
-      id: Date.now().toString(),
-      name: n,
-      addr: document.getElementById('fAddr').value.trim(),
-      phone: document.getElementById('fPhone').value.trim(),
-      foods: [], offers: [], visits: []
-    });
-    save(); closeModal('restModal'); toast('已新增：' + n);
-  }
-
-  // ============ 彈窗 ============
+  function save() { localStorage.setItem('today_eat_db', JSON.stringify(DB)); render(); }
+  function toast(m) { let t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; setTimeout(()=> t.style.display='none', 2200); }
   function openModal(id) { document.getElementById(id).classList.add('open'); }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-  // ============ 刪除確認 ============
-  let pendingDelete = null;
-  function confirmDelete(t, fn) {
-    document.getElementById('confirmText').textContent = t;
-    pendingDelete = fn; openModal('confirmModal');
-  }
-  document.getElementById('confirmYes').onclick = () => {
-    closeModal('confirmModal');
-    if (pendingDelete) pendingDelete();
-    pendingDelete = null;
-  };
+  function setFont(v) { DB.fontSize = +v; document.documentElement.style.setProperty('--fs', v + 'px'); localStorage.setItem('today_eat_db', JSON.stringify(DB)); }
+  function setTheme(t) { DB.theme = t; document.body.className = 'theme-' + t; save(); toast('已轉風格'); }
 
-  // ============ 食品 / 優惠 ============
-  function addFood(id) {
-    let v = prompt('輸入喜愛食品（可無限加）：例如：叉燒飯');
-    if (v && v.trim()) {
-      let r = DB.restaurants.find(x => x.id === id);
-      r.foods.push(v.trim()); save(); toast('已加食品');
-    }
-  }
-
-  function addOffer(id) {
-    let v = prompt('輸入優惠（可無限加）：例如：星期二 8 折');
-    if (v && v.trim()) {
-      let r = DB.restaurants.find(x => x.id === id);
-      r.offers.push(v.trim()); save(); toast('已加優惠');
-    }
-  }
-
-  // ============ 幫襯日期：個別食肆只留最近 5 次 ============
-  function addVisit(id) {
-    let r = DB.restaurants.find(x => x.id === id);
-    let d = prompt('輸入幫襯日期（YYYY-MM-DD），留空 = 今日：', new Date().toISOString().slice(0,10));
-    if (d === null) return;
-    if (!d) d = new Date().toISOString().slice(0,10);
-    r.visits.push(d);
-    r.visits.sort((a,b) => b.localeCompare(a));
-    r.visits = r.visits.slice(0, 5);
-    save(); toast('已記錄，每間食肆只保留最近 5 次');
-  }
-
-  function delRestaurant(id) {
-    let r = DB.restaurants.find(x => x.id === id);
-    confirmDelete('確定刪除食肆「' + r.name + '」？入面嘅食品、優惠、幫襯日期都會一齊刪除。', () => {
-      DB.restaurants = DB.restaurants.filter(x => x.id !== id);
-      save(); toast('已刪除');
-    });
-  }
-  function delFood(rid, i) {
-    let r = DB.restaurants.find(x => x.id === rid);
-    confirmDelete('確定刪除食品「' + r.foods[i] + '」？', () => { r.foods.splice(i,1); save(); });
-  }
-  function delOffer(rid, i) {
-    let r = DB.restaurants.find(x => x.id === rid);
-    confirmDelete('確定刪除優惠「' + r.offers[i] + '」？', () => { r.offers.splice(i,1); save(); });
-  }
-  function delVisit(rid, i) {
-    let r = DB.restaurants.find(x => x.id === rid);
-    confirmDelete('確定刪除幫襯日期「' + r.visits[i] + '」？', () => { r.visits.splice(i,1); save(); });
-  }
-
-  // ============ 隨機揀 ============
-  function randomPick() {
-    if (!DB.restaurants.length) { toast('未有食肆，快啲新增一間啦'); return; }
-    let r = DB.restaurants[Math.floor(Math.random() * DB.restaurants.length)];
-    document.getElementById('randomResult').innerHTML = '今日食：<br>' + r.name + ' 🎉';
-    document.getElementById('randomDetail').innerHTML =
-      (r.addr ? ('📍 ' + r.addr + '<br>') : '') +
-      (r.foods.length ? ('❤️ 推介：' + r.foods.slice(0,3).join('、') + '<br>') : '') +
-      (r.offers.length ? ('🎁 優惠：' + r.offers.join('、')) : '');
-    toast('今日就去 ' + r.name + ' 啦！');
-  }
-
-  // ============ JSON 匯出 / 匯入（只喺設定頁出現一次） ============
-  function exportJSON() {
-    let blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
-    let a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = '今日食咩_backup_' + new Date().toISOString().slice(0,10) + '.json';
-    a.click(); URL.revokeObjectURL(a.href);
-    toast('已匯出 JSON 備份');
-  }
-
-  document.getElementById('importFile').addEventListener('change', e => {
+  // 頭像：同「我的菜單」一樣，揀公仔 或 揀相
+  function setAvatarEmoji(e) { DB.avatarEmoji = e; DB.avatar = ''; save(); closeModal('avatarModal'); toast('已換頭像'); }
+  function pickAvatar() { document.getElementById('avatarInput').click(); }
+  document.getElementById('avatarInput').addEventListener('change', e => {
     let f = e.target.files[0]; if (!f) return;
     let r = new FileReader();
-    r.onload = () => {
-      try {
-        let d = JSON.parse(r.result);
-        if (!d || !Array.isArray(d.restaurants)) throw new Error('格式唔啱');
-        if (!confirm('匯入會覆蓋而家全部資料，確定嗎？共 ' + d.restaurants.length + ' 間食肆。')) return;
-        // 匯入時整理：個別食肆只留 5 次，排序新到舊
-        d.restaurants.forEach(rr => {
-          if (rr.visits) {
-            rr.visits.sort((a,b) => b.localeCompare(a));
-            rr.visits = rr.visits.slice(0, 5);
-          }
-        });
-        DB = d;
-        if (!DB.avatarSize) DB.avatarSize = 96;
-        if (!DB.fontSize) DB.fontSize = 22;
-        save(); applySettings();
-        toast('匯入成功！共 ' + d.restaurants.length + ' 間食肆');
-      } catch(err) {
-        alert('匯入失敗：呢個唔係「今日食咩？」嘅 JSON 檔案。' + err.message);
-      }
-    };
-    r.readAsText(f); e.target.value = '';
+    r.onload = () => { DB.avatar = r.result; DB.avatarEmoji = ''; save(); closeModal('avatarModal'); };
+    r.readAsDataURL(f);
   });
+  document.getElementById('nameInput').addEventListener('change', e => { DB.name = e.target.value; save(); });
 
-  // ============ 顯示 ============
+  function openAddRestaurant() { document.getElementById('fName').value=''; document.getElementById('fAddr').value=''; document.getElementById('fPhone').value=''; openModal('restModal'); }
+  function saveRestaurant() {
+    let n = document.getElementById('fName').value.trim(); if (!n) { toast('請輸入食肆名稱'); return; }
+    DB.restaurants.push({ id: Date.now().toString(), name: n, addr: document.getElementById('fAddr').value.trim(), phone: document.getElementById('fPhone').value.trim(), foods: [], offers: [], visits: [] });
+    save(); closeModal('restModal'); toast('已新增：' + n);
+  }
+
+  let pendingDelete = null;
+  function confirmDelete(t, fn) { document.getElementById('confirmText').textContent = t; pendingDelete = fn; openModal('confirmModal'); }
+  document.getElementById('confirmYes').onclick = () => { closeModal('confirmModal'); if (pendingDelete) pendingDelete(); pendingDelete = null; };
+
+  // 食品 / 優惠：簡化提示字
+  function addFood(id) { let v = prompt('輸入喜愛食品'); if (v && v.trim()) { let r = DB.restaurants.find(x=>x.id===id); r.foods.push(v.trim()); save(); } }
+  function addOffer(id) { let v = prompt('輸入優惠'); if (v && v.trim()) { let r = DB.restaurants.find(x=>x.id===id); r.offers.push(v.trim()); save(); } }
+
+  // 幫襯日期：日曆
+  let currentVisitId = null;
+  function addVisit(id) { currentVisitId = id; document.getElementById('visitDate').value = new Date().toISOString().slice(0,10); openModal('visitModal'); }
+  function confirmVisit() {
+    let d = document.getElementById('visitDate').value; if (!d) { toast('請揀日期'); return; }
+    let r = DB.restaurants.find(x=>x.id===currentVisitId); r.visits.push(d); r.visits.sort((a,b)=> b.localeCompare(a)); r.visits = r.visits.slice(0,5); save(); closeModal('visitModal');
+  }
+
+  // 食肆名：撳嚟改
+  let currentEditId = null;
+  function editRestaurantName(id) { currentEditId = id; let r = DB.restaurants.find(x=>x.id===id); document.getElementById('editNameInput').value = r.name; openModal('editNameModal'); }
+  function confirmEditName() { let v = document.getElementById('editNameInput').value.trim(); if (!v) { toast('請輸入食肆名稱'); return; } let r = DB.restaurants.find(x=>x.id===currentEditId); r.name = v; save(); closeModal('editNameModal'); }
+
+  function delRestaurant(id) { let r = DB.restaurants.find(x=>x.id===id); confirmDelete('確定刪除食肆「' + r.name + '」？', () => { DB.restaurants = DB.restaurants.filter(x=>x.id!==id); save(); }); }
+  function delFood(rid,i) { let r = DB.restaurants.find(x=>x.id===rid); confirmDelete('確定刪除食品「' + r.foods[i] + '」？', ()=>{ r.foods.splice(i,1); save(); }); }
+  function delOffer(rid,i) { let r = DB.restaurants.find(x=>x.id===rid); confirmDelete('確定刪除優惠「' + r.offers[i] + '」？', ()=>{ r.offers.splice(i,1); save(); }); }
+  function delVisit(rid,i) { let r = DB.restaurants.find(x=>x.id===rid); confirmDelete('確定刪除幫襯日期「' + r.visits[i] + '」？', ()=>{ r.visits.splice(i,1); save(); }); }
+
+  function randomPick() { if (!DB.restaurants.length) { toast('未有食肆，快啲新增一間啦'); return; } let r = DB.restaurants[Math.floor(Math.random()*DB.restaurants.length)]; document.getElementById('randomResult').innerHTML = '今日食：<br>' + r.name + ' 🎉'; document.getElementById('randomDetail').innerHTML = (r.addr ? ('📍 ' + r.addr + '<br>') : '') + (r.foods.length ? ('❤️ 推介：' + r.foods.slice(0,3).join('、') + '<br>') : '') + (r.offers.length ? ('🎁 優惠：' + r.offers.join('、')) : ''); toast('今日就去 ' + r.name + ' 啦！'); }
+
+  function exportJSON() { let blob = new Blob([JSON.stringify(DB,null,2)], {type:'application/json'}); let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '今日食咩_backup_' + new Date().toISOString().slice(0,10) + '.json'; a.click(); URL.revokeObjectURL(a.href); toast('已匯出'); }
+  document.getElementById('importFile').addEventListener('change', e => { let f = e.target.files[0]; if (!f) return; let r = new FileReader(); r.onload = () => { try { let d = JSON.parse(r.result); if (!d || !Array.isArray(d.restaurants)) throw new Error('格式唔啱'); if (!confirm('匯入會覆蓋而家全部資料，確定嗎？共 ' + d.restaurants.length + ' 間食肆。')) return; d.restaurants.forEach(rr=>{ if (rr.visits) { rr.visits.sort((a,b)=> b.localeCompare(a)); rr.visits = rr.visits.slice(0,5); } }); DB = d; if (!DB.fontSize) DB.fontSize = 22; save(); applySettings(); toast('匯入成功！'); } catch(err) { alert('匯入失敗：呢個唔係「今日食咩？」嘅 JSON 檔案。'); } }; r.readAsText(f); e.target.value=''; });
+
   function applySettings() {
     document.body.className = 'theme-' + (DB.theme || 'classic');
     document.documentElement.style.setProperty('--fs', (DB.fontSize || 22) + 'px');
     document.getElementById('fontRange').value = DB.fontSize || 22;
-    document.getElementById('fontVal').textContent = DB.fontSize || 22;
     document.getElementById('nameInput').value = DB.name || '';
-    document.getElementById('avatarSizeVal').textContent = DB.avatarSize || 96;
     document.getElementById('userName').textContent = DB.name ? ('你好，' + DB.name + '！') : '你好！';
     let av = document.getElementById('avatarBox');
-    let size = DB.avatarSize || 96;
-    av.style.width = size + 'px';
-    av.style.height = size + 'px';
-    av.style.fontSize = Math.floor(size * 0.5) + 'px';
-    if (DB.avatar) {
-      av.innerHTML = '<img src="' + DB.avatar + '" style="width:100%; height:100%; object-fit:cover">';
-    } else av.textContent = '👤';
+    if (DB.avatar) av.innerHTML = '<img src="' + DB.avatar + '" style="width:100%; height:100%; object-fit:cover">';
+    else av.textContent = DB.avatarEmoji || '👤';
   }
 
   function render() {
     applySettings();
-
-    // 【新功能】所有食肆合共最近 10 次，跨食肆撈埋
     let all = [];
-    DB.restaurants.forEach(r => {
-      (r.visits || []).forEach(v => {
-        all.push({ date: v, name: r.name, id: r.id });
-      });
-    });
-    all.sort((a,b) => b.date.localeCompare(a.date));
-    all = all.slice(0, 10);
-
+    DB.restaurants.forEach(r => { (r.visits||[]).forEach(v => { all.push({ date: v, name: r.name }); }); });
+    all.sort((a,b)=> b.date.localeCompare(a.date)); all = all.slice(0,10);
     let gv = document.getElementById('globalVisits');
-    if (!all.length) {
-      gv.innerHTML = '<div class="tag" style="margin-top:10px">未有幫襯記錄，去食肆卡入面撳「＋ 幫襯日期」啦</div>';
-    } else {
-      gv.innerHTML = all.map((x, idx) =>
-        '<div class="visit-row"><b>' + (idx+1) + '. 📅 ' + x.date + '</b><span>🍽️ ' + x.name + '</span></div>'
-      ).join('');
-    }
+    if (!all.length) gv.innerHTML = '<div class="tag" style="margin-top:10px">未有幫襯記錄</div>';
+    else gv.innerHTML = all.map((x,idx)=> '<div class="visit-row"><b>' + (idx+1) + '. ' + x.date + '</b><span>' + x.name + '</span></div>').join('');
 
-    // 食肆列表
     let q = (document.getElementById('searchInput').value || '').toLowerCase();
     let list = document.getElementById('list');
-    if (!DB.restaurants.length) {
-      list.innerHTML = '<div class="card" style="text-align:center">未有食肆<br>撳「＋ 新增食肆」開始啦！</div>';
-      return;
-    }
+    if (!DB.restaurants.length) { list.innerHTML = '<div class="card" style="text-align:center">未有食肆<br>撳「＋ 新增食肆」開始啦！</div>'; return; }
     let html = '';
-    DB.restaurants
-      .filter(r => !q || r.name.toLowerCase().includes(q) || r.foods.join(' ').toLowerCase().includes(q) || r.offers.join(' ').toLowerCase().includes(q))
-      .forEach(r => {
-        html += '<div class="card"><h3 style="margin:0">🍽️ ' + r.name + '</h3>';
-        html += '<div class="tag">' + (r.addr ? ('📍 ' + r.addr + '<br>') : '') + (r.phone ? ('📞 ' + r.phone) : '') + '</div>';
-
-        // 食品
-        html += '<div style="margin-top:12px"><b>❤️ 喜愛食品（' + r.foods.length + '）</b><br>';
-        html += r.foods.length
-          ? r.foods.map((f,i) => '<span class="chip">' + f + ' <span onclick="event.stopPropagation(); delFood(\'' + r.id + '\',' + i + ')" style="color:#D32F2F">✕</span></span>').join('')
-          : '<span class="tag">未有，撳下面加</span>';
-        html += '</div>';
-
-        // 優惠
-        html += '<div style="margin-top:12px"><b>🎁 優惠（' + r.offers.length + '）</b><br>';
-        html += r.offers.length
-          ? r.offers.map((o,i) => '<span class="chip">🎁 ' + o + ' <span onclick="event.stopPropagation(); delOffer(\'' + r.id + '\',' + i + ')" style="color:#D32F2F">✕</span></span>').join('')
-          : '<span class="tag">未有優惠</span>';
-        html += '</div>';
-
-        // 個別食肆：最近 5 次
-        html += '<div style="margin-top:12px"><b>📅 最近幫襯（呢間最近 5 次）</b><br>';
-        html += r.visits.length
-          ? r.visits.map((v,i) => '<span class="chip">📅 ' + v + ' <span onclick="event.stopPropagation(); delVisit(\'' + r.id + '\',' + i + ')" style="color:#D32F2F">✕</span></span>').join('')
-          : '<span class="tag">未有記錄</span>';
-        html += '</div>';
-
-        html += '<div class="row"><button class="btn-ghost btn-small" onclick="addFood(\'' + r.id + '\')">＋ 食品</button><button class="btn-ghost btn-small" onclick="addOffer(\'' + r.id + '\')">＋ 優惠</button><button class="btn-ghost btn-small" onclick="addVisit(\'' + r.id + '\')">＋ 幫襯日期</button></div>';
-        html += '<div class="row"><button class="btn-danger btn-small" onclick="delRestaurant(\'' + r.id + '\')">🗑️ 刪除食肆</button></div>';
-        html += '</div>';
-      });
+    DB.restaurants.filter(r => !q || r.name.toLowerCase().includes(q) || r.foods.join(' ').toLowerCase().includes(q) || r.offers.join(' ').toLowerCase().includes(q)).forEach(r => {
+      html += '<div class="card"><h3 style="margin:0">🍽️ <span class="rest-name" onclick="editRestaurantName(\'' + r.id + '\')">' + r.name + '</span></h3>';
+      html += '<div class="tag">' + (r.addr ? ('📍 ' + r.addr + '<br>') : '') + (r.phone ? ('📞 ' + r.phone) : '') + '</div>';
+      html += '<div style="margin-top:12px"><b>❤️ 喜愛食品（' + r.foods.length + '）</b><br>';
+      html += r.foods.length ? r.foods.map((f,i)=> '<span class="chip">' + f + ' <span onclick="event.stopPropagation(); delFood(\'' + r.id + '\',' + i + ')" style="color:#D32F2F">✕</span></span>').join('') : '<span class="tag">未有，撳下面加</span>';
+      html += '</div>';
+      html += '<div style="margin-top:12px"><b>🎁 優惠（' + r.offers.length + '）</b><br>';
+      html += r.offers.length ? r.offers.map((o,i)=> '<span class="chip">🎁 ' + o + ' <span onclick="event.stopPropagation(); delOffer(\'' + r.id + '\',' + i + ')" style="color:#D32F2F">✕</span></span>').join('') : '<span class="tag">未有優惠</span>';
+      html += '</div>';
+      html += '<div style="margin-top:12px"><b>📅 最近幫襯</b><br>';
+      html += r.visits.length ? r.visits.map((v,i)=> '<span class="chip">📅 ' + v + ' <span onclick="event.stopPropagation(); delVisit(\'' + r.id + '\',' + i + ')" style="color:#D32F2F">✕</span></span>').join('') : '<span class="tag">未有記錄</span>';
+      html += '</div>';
+      html += '<div class="row"><button class="btn-ghost btn-small" onclick="addFood(\'' + r.id + '\')">＋ 食品</button><button class="btn-ghost btn-small" onclick="addOffer(\'' + r.id + '\')">＋ 優惠</button><button class="btn-ghost btn-small" onclick="addVisit(\'' + r.id + '\')">＋ 幫襯日期</button></div>';
+      html += '<div class="row"><button class="btn-danger btn-small" onclick="delRestaurant(\'' + r.id + '\')">🗑️ 刪除食肆</button></div>';
+      html += '</div>';
+    });
     list.innerHTML = html || '<div class="card">搵唔到相關食肆</div>';
   }
   render();
