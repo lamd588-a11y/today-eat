@@ -16,7 +16,7 @@
     * { box-sizing: border-box; }
 
     :root {
-      --fs: 22px;          /* 預設字體大小 */
+      --fs: 22px;
       --bg: #FFF8E7;
       --card: #fff;
       --accent: #FF6B00;
@@ -66,6 +66,7 @@
       text-align: center;
     }
     header h1 { margin: 0; font-size: calc(var(--fs) + 10px); }
+    header p { margin: 6px 0 0; }
 
     /* ============ 按鈕 ============ */
     button {
@@ -83,10 +84,10 @@
     }
 
     .avatar {
-      width: 96px; height: 96px; border-radius: 50%;
+      border-radius: 50%;
       object-fit: cover; border: 4px solid var(--accent);
       background: #eee; display: flex; align-items: center;
-      justify-content: center; font-size: 48px; overflow: hidden; flex-shrink: 0;
+      justify-content: center; overflow: hidden; flex-shrink: 0;
     }
 
     input {
@@ -105,6 +106,14 @@
     .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .row button { flex: 1; }
     .tag { font-size: calc(var(--fs) - 2px); color: var(--muted); }
+
+    /* ============ 全部幫襯記錄：每行 ============ */
+    .visit-row {
+      display: flex; justify-content: space-between; gap: 10px;
+      padding: 12px 4px; border-bottom: 1px dashed var(--border);
+      align-items: center;
+    }
+    .visit-row:last-child { border-bottom: 0; }
 
     /* ============ 彈窗 ============ */
     .modal {
@@ -147,33 +156,15 @@
     <p>唔知食咩？撳掣，交畀佢揀！</p>
   </header>
 
-  <!-- 頭像 + 名 -->
+  <!-- 頭像 + 名（主頁只顯示，唔再喺度改） -->
   <div class="card">
     <div style="display:flex; gap:14px; align-items:center">
       <div class="avatar" id="avatarBox">👤</div>
       <div style="flex:1">
         <b id="userName">你好！</b>
-        <div class="tag">撳頭像轉相</div>
-        <input id="nameInput" placeholder="輸入你個名，例如：婆婆">
+        <div class="tag">想改頭像 / 大細 / 字體 / 風格，請去「設定」</div>
       </div>
-    </div>
-    <button class="btn-ghost" style="width:100%; margin-top:10px" onclick="pickAvatar()">📷 選擇頭像相片</button>
-    <input type="file" id="avatarInput" accept="image/*" hidden>
-  </div>
-
-  <!-- 字體 + 風格 -->
-  <div class="card">
-    <label>🔤 字體大小（老人家模式）</label>
-    <input type="range" id="fontRange" min="18" max="32" value="22" oninput="setFont(this.value)">
-    <div>而家：<span id="fontVal">22</span>px</div>
-
-    <label>🎨 風格</label>
-    <div class="row">
-      <button class="btn-ghost" onclick="setTheme('classic')">☀️ 經典</button>
-      <button class="btn-ghost" onclick="setTheme('blackgold')">🖤 黑金</button>
-      <button class="btn-ghost" onclick="setTheme('british')">🇬🇧 英倫</button>
-      <button class="btn-ghost" onclick="setTheme('pastoral')">🌿 田園</button>
-      <button class="btn-ghost" onclick="setTheme('scifi')">🚀 科幻</button>
+      <button class="btn-ghost btn-small" style="flex:none" onclick="openModal('settingsModal')">⚙️ 設定</button>
     </div>
   </div>
 
@@ -184,28 +175,78 @@
     <div id="randomDetail" class="tag" style="margin-top:10px; text-align:center"></div>
   </div>
 
+  <!-- 【新功能】所有食肆合共最近 10 次幫襯 -->
+  <div class="card">
+    <h3 style="margin:0">📅 最近幫襯（所有食肆合共最近 10 次）</h3>
+    <div class="tag">所有食肆加埋，按日期由新到舊排</div>
+    <div id="globalVisits"></div>
+  </div>
+
   <!-- 搜尋 -->
   <div style="margin:0 16px">
     <input id="searchInput" placeholder="🔍 搜尋食肆 / 食品 / 優惠…" oninput="render()">
   </div>
 
-  <!-- 新增 / 匯出 / 匯入 -->
-  <div style="display:flex; gap:10px; padding:14px 16px; flex-wrap:wrap">
+  <!-- 新增食肆 -->
+  <div style="display:flex; gap:10px; padding:14px 16px">
     <button class="btn-primary" onclick="openAddRestaurant()">＋ 新增食肆</button>
-    <button class="btn-ghost" onclick="exportJSON()">⬇️ 匯出 JSON</button>
-    <button class="btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ 匯入 JSON</button>
-    <input type="file" id="importFile" accept=".json,application/json" hidden>
   </div>
-  <div style="text-align:center" class="tag">匯入 / 匯出係必須功能：匯出會下載 .json 備份，匯入會成個數據庫還原返。</div>
 
   <!-- 食肆列表 -->
   <div id="list" style="padding-bottom:20px"></div>
 
-  <!-- 底部 -->
+  <!-- 底部：只留設定 + 隨機，唔再重複匯出匯入 -->
   <div class="footer">
-    <button class="btn-ghost" onclick="exportJSON()">⬇️ 匯出</button>
-    <button class="btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ 匯入</button>
+    <button class="btn-ghost" onclick="openModal('settingsModal')">⚙️ 設定</button>
     <button class="btn-primary" onclick="randomPick()">🎲 食咩？</button>
+  </div>
+
+  <!-- ============ 設定頁（頭像、頭像大小、字體、風格、匯出匯入） ============ -->
+  <div class="modal" id="settingsModal">
+    <div class="sheet">
+      <h2>⚙️ 設定</h2>
+
+      <label>👤 你個名</label>
+      <input id="nameInput" placeholder="輸入你個名，例如：婆婆">
+
+      <label>📷 頭像</label>
+      <button class="btn-ghost" style="width:100%" onclick="pickAvatar()">📷 選擇頭像相片</button>
+      <input type="file" id="avatarInput" accept="image/*" hidden>
+
+      <label>🖼️ 頭像大小</label>
+      <div class="row">
+        <button class="btn-ghost btn-small" onclick="setAvatarSize(64)">細 64</button>
+        <button class="btn-ghost btn-small" onclick="setAvatarSize(96)">中 96</button>
+        <button class="btn-ghost btn-small" onclick="setAvatarSize(128)">大 128</button>
+        <button class="btn-ghost btn-small" onclick="setAvatarSize(160)">特大 160</button>
+      </div>
+      <div class="tag">而家大小：<span id="avatarSizeVal">96</span> px</div>
+
+      <label>🔤 字體大小（老人家模式）</label>
+      <input type="range" id="fontRange" min="18" max="32" value="22" oninput="setFont(this.value)">
+      <div>而家：<span id="fontVal">22</span>px</div>
+
+      <label>🎨 風格</label>
+      <div class="row">
+        <button class="btn-ghost" onclick="setTheme('classic')">☀️ 經典</button>
+        <button class="btn-ghost" onclick="setTheme('blackgold')">🖤 黑金</button>
+        <button class="btn-ghost" onclick="setTheme('british')">🇬🇧 英倫</button>
+        <button class="btn-ghost" onclick="setTheme('pastoral')">🌿 田園</button>
+        <button class="btn-ghost" onclick="setTheme('scifi')">🚀 科幻</button>
+      </div>
+
+      <label>💾 備份（只喺呢度有，唔會重複）</label>
+      <div class="row">
+        <button class="btn-primary" onclick="exportJSON()">⬇️ 匯出 JSON</button>
+        <button class="btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ 匯入 JSON</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <div class="tag">匯入 / 匯出係必須功能：匯出會下載 .json 備份，匯入會成個數據庫還原返。</div>
+
+      <div class="row" style="margin-top:20px">
+        <button class="btn-primary" onclick="closeModal('settingsModal')">✅ 完成</button>
+      </div>
+    </div>
   </div>
 
   <!-- 新增食肆彈窗 -->
@@ -241,11 +282,12 @@
 
 <script>
   // ============ 資料庫 ============
-  let DB = { name:'', avatar:'', theme:'classic', fontSize:22, restaurants:[] };
+  let DB = { name:'', avatar:'', avatarSize:96, theme:'classic', fontSize:22, restaurants:[] };
   try {
     let s = localStorage.getItem('today_eat_db');
     if (s) DB = JSON.parse(s);
   } catch(e) {}
+  if (!DB.avatarSize) DB.avatarSize = 96;
 
   function save() {
     localStorage.setItem('today_eat_db', JSON.stringify(DB));
@@ -256,6 +298,13 @@
     let t = document.getElementById('toast');
     t.textContent = m; t.style.display = 'block';
     setTimeout(() => t.style.display = 'none', 2200);
+  }
+
+  // ============ 頭像大小 ============
+  function setAvatarSize(v) {
+    DB.avatarSize = v;
+    document.getElementById('avatarSizeVal').textContent = v;
+    save(); toast('頭像大小已改為 ' + v);
   }
 
   // ============ 字體 + 風格 ============
@@ -341,17 +390,16 @@
     }
   }
 
-  // ============ 幫襯日期：最近 10 次，按日期新到舊排序 ============
+  // ============ 幫襯日期：個別食肆只留最近 5 次 ============
   function addVisit(id) {
     let r = DB.restaurants.find(x => x.id === id);
     let d = prompt('輸入幫襯日期（YYYY-MM-DD），留空 = 今日：', new Date().toISOString().slice(0,10));
     if (d === null) return;
     if (!d) d = new Date().toISOString().slice(0,10);
     r.visits.push(d);
-    // 排序：新到舊，再只留最近 10 次
     r.visits.sort((a,b) => b.localeCompare(a));
-    r.visits = r.visits.slice(0, 10);
-    save(); toast('已記錄，只保留最近 10 次，已按日期排序');
+    r.visits = r.visits.slice(0, 5);
+    save(); toast('已記錄，每間食肆只保留最近 5 次');
   }
 
   function delRestaurant(id) {
@@ -386,7 +434,7 @@
     toast('今日就去 ' + r.name + ' 啦！');
   }
 
-  // ============ JSON 匯出 / 匯入（必須功能） ============
+  // ============ JSON 匯出 / 匯入（只喺設定頁出現一次） ============
   function exportJSON() {
     let blob = new Blob([JSON.stringify(DB, null, 2)], { type: 'application/json' });
     let a = document.createElement('a');
@@ -404,14 +452,16 @@
         let d = JSON.parse(r.result);
         if (!d || !Array.isArray(d.restaurants)) throw new Error('格式唔啱');
         if (!confirm('匯入會覆蓋而家全部資料，確定嗎？共 ' + d.restaurants.length + ' 間食肆。')) return;
-        // 匯入時都幫舊資料排返好：幫襯日期新到舊，只留 10 次
+        // 匯入時整理：個別食肆只留 5 次，排序新到舊
         d.restaurants.forEach(rr => {
           if (rr.visits) {
             rr.visits.sort((a,b) => b.localeCompare(a));
-            rr.visits = rr.visits.slice(0, 10);
+            rr.visits = rr.visits.slice(0, 5);
           }
         });
-        DB = d; if (!DB.fontSize) DB.fontSize = 22;
+        DB = d;
+        if (!DB.avatarSize) DB.avatarSize = 96;
+        if (!DB.fontSize) DB.fontSize = 22;
         save(); applySettings();
         toast('匯入成功！共 ' + d.restaurants.length + ' 間食肆');
       } catch(err) {
@@ -428,8 +478,13 @@
     document.getElementById('fontRange').value = DB.fontSize || 22;
     document.getElementById('fontVal').textContent = DB.fontSize || 22;
     document.getElementById('nameInput').value = DB.name || '';
+    document.getElementById('avatarSizeVal').textContent = DB.avatarSize || 96;
     document.getElementById('userName').textContent = DB.name ? ('你好，' + DB.name + '！') : '你好！';
     let av = document.getElementById('avatarBox');
+    let size = DB.avatarSize || 96;
+    av.style.width = size + 'px';
+    av.style.height = size + 'px';
+    av.style.fontSize = Math.floor(size * 0.5) + 'px';
     if (DB.avatar) {
       av.innerHTML = '<img src="' + DB.avatar + '" style="width:100%; height:100%; object-fit:cover">';
     } else av.textContent = '👤';
@@ -437,6 +492,27 @@
 
   function render() {
     applySettings();
+
+    // 【新功能】所有食肆合共最近 10 次，跨食肆撈埋
+    let all = [];
+    DB.restaurants.forEach(r => {
+      (r.visits || []).forEach(v => {
+        all.push({ date: v, name: r.name, id: r.id });
+      });
+    });
+    all.sort((a,b) => b.date.localeCompare(a.date));
+    all = all.slice(0, 10);
+
+    let gv = document.getElementById('globalVisits');
+    if (!all.length) {
+      gv.innerHTML = '<div class="tag" style="margin-top:10px">未有幫襯記錄，去食肆卡入面撳「＋ 幫襯日期」啦</div>';
+    } else {
+      gv.innerHTML = all.map((x, idx) =>
+        '<div class="visit-row"><b>' + (idx+1) + '. 📅 ' + x.date + '</b><span>🍽️ ' + x.name + '</span></div>'
+      ).join('');
+    }
+
+    // 食肆列表
     let q = (document.getElementById('searchInput').value || '').toLowerCase();
     let list = document.getElementById('list');
     if (!DB.restaurants.length) {
@@ -464,8 +540,8 @@
           : '<span class="tag">未有優惠</span>';
         html += '</div>';
 
-        // 幫襯日期 - 最近 10 次，已排序
-        html += '<div style="margin-top:12px"><b>📅 最近幫襯（最近 10 次，已按日期排序）</b><br>';
+        // 個別食肆：最近 5 次
+        html += '<div style="margin-top:12px"><b>📅 最近幫襯（呢間最近 5 次）</b><br>';
         html += r.visits.length
           ? r.visits.map((v,i) => '<span class="chip">📅 ' + v + ' <span onclick="event.stopPropagation(); delVisit(\'' + r.id + '\',' + i + ')" style="color:#D32F2F">✕</span></span>').join('')
           : '<span class="tag">未有記錄</span>';
