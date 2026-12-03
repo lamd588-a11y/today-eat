@@ -75,7 +75,7 @@ label{font-weight:800;display:block;margin-top:10px}
 
 <div class="card">
 <div style="display:flex;gap:12px;align-items:center">
-<div style="flex:1"><div id="randomResult" style="font-size:calc(var(--fs) + 5px);font-weight:900;line-height:1.4">今日食咩好呢？<br>撳右面個大掣 👉</div><div id="randomDetail" class="tag" style="margin-top:6px"></div></div>
+<div style="flex:1"><div id="randomResult" style="font-size:calc(var(--fs) + 5px);font-weight:900;line-height:1.4">今日食咩好呢？<br>撳右面粒骰仔 👉</div><div id="randomDetail" class="tag" style="margin-top:6px"></div></div>
 <button class="dice-btn" onclick="randomPick()">🎲</button>
 </div>
 </div>
@@ -93,7 +93,7 @@ label{font-weight:800;display:block;margin-top:10px}
 <label>頭像</label><button class="btn-ghost" style="width:100%" onclick="closeModal('settingsModal');openModal('avatarModal')">選擇頭像</button>
 <input type="file" id="avatarInput" accept="image/*" hidden>
 <label>字體大小</label><input type="range" id="fontRange" min="14" max="24" value="17" oninput="setFont(this.value)">
-<label>風格</label><div class="row"><button class="btn-ghost" onclick="setTheme('classic')">☀️ 經典</button><button class="btn-ghost" onclick="setTheme('blackgold')">🖤 黑金</button><button class="btn-ghost" onclick="setTheme('british')">🇬🇧 英倫</button><button class="btn-ghost" onclick="setTheme('pastoral')">🌿 田園</button><button class="btn-ghost" onclick="setTheme('scifi')">🚀 科幻</button></div>
+<label>風格</label><div class="row"><button class="btn-ghost" onclick="setTheme('classic')">☀️ 經典</button><button class="btn-ghost" onclick="setTheme('blackgold')">🖤 黑金</button><button class="btn-ghost" onclick="setTheme('british')"> 🇬🇧 英倫</button><button class="btn-ghost" onclick="setTheme('pastoral')">🌿 田園</button><button class="btn-ghost" onclick="setTheme('scifi')"> 🛸 科幻</button></div>
 <label>群組管理</label><div id="groupManage"></div>
 <div class="row"><button class="btn-ghost" onclick="addGroup()">＋ 新增群組</button></div>
 <div class="row"> <button class="btn-primary" onclick="exportJSON()">💾 備份</button>
